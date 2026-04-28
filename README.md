@@ -93,7 +93,7 @@ The `JenkinsFile` defines a multi-stage pipeline using a custom Docker agent (`m
 | `docker-cred` | Username/Password | Docker Hub login |
 | `github` | Secret text | GitHub personal access token |
 
-![Jenkins Pipeline Executed Successfully](jenkins-pipeline-executed-successfully.png)
+![Jenkins Pipeline Executed Successfully](screenshots-in-project/jenkins-pipeline-executed-successfully.png)
 
 ---
 
@@ -103,8 +103,8 @@ The `JenkinsFile` defines a multi-stage pipeline using a custom Docker agent (`m
 
 Provision an EC2 instance to host Jenkins and SonarQube.
 
-![Instance Creation](Instance-creation.png)
-![Instance Login](instance-login.png)
+![Instance Creation](screenshots-in-project/Instance-creation.png)
+![Instance Login](screenshots-in-project/instance-login.png)
 
 ---
 
@@ -112,22 +112,22 @@ Provision an EC2 instance to host Jenkins and SonarQube.
 
 Install Jenkins on the EC2 instance.
 
-![Jenkins Terminal Installation](jenkins-terminal-installation.png)
-![Jenkins UI Installation](jenkins-ui-installation.png)
+![Jenkins Terminal Installation](screenshots-in-project/jenkins-terminal-installation.png)
+![Jenkins UI Installation](screenshots-in-project/jenkins-ui-installation.png)
 
 **Required Jenkins Plugins:**
 - Docker Pipeline plugin
 
-![Docker Plugin](docker-plugin.png)
+![Docker Plugin](screenshots-in-project/docker-plugin.png)
 
 - SonarQube Scanner plugin
 
-![SonarQube Plugin](sonar-plugin.png)
+![SonarQube Plugin](screenshots-in-project/sonar-plugin.png)
 
 **Configure credentials** (SonarQube token, Docker Hub, GitHub token):
 
-![Required Credentials for Pipeline](required-credentails-for-pipeline-execution.png)
-![GitHub Token](github-token-created-for-jenkins-access.png)
+![Required Credentials for Pipeline](screenshots-in-project/required-credentails-for-pipeline-execution.png)
+![GitHub Token](screenshots-in-project/github-token-created-for-jenkins-access.png)
 
 ---
 
@@ -135,8 +135,8 @@ Install Jenkins on the EC2 instance.
 
 A custom Docker image is used as the Jenkins build agent — it includes Maven, Docker CLI, and other build tools.
 
-![Custom Docker Base Image for Jenkins Agent](docker-custom-base-image-for-jenkins-agent.png)
-![Created Custom Docker Image for Jenkins Agent](created-custom-docker-image-for-jenkins-agent.png)
+![Custom Docker Base Image for Jenkins Agent](screenshots-in-project/docker-custom-base-image-for-jenkins-agent.png)
+![Created Custom Docker Image for Jenkins Agent](screenshots-in-project/created-custom-docker-image-for-jenkins-agent.png)
 
 ---
 
@@ -144,7 +144,7 @@ A custom Docker image is used as the Jenkins build agent — it includes Maven, 
 
 Install Docker on the EC2 instance to enable Docker-in-Docker builds.
 
-![Docker Installation Terminal](docker-installation-terminal.png)
+![Docker Installation Terminal](screenshots-in-project/docker-installation-terminal.png)
 
 ---
 
@@ -152,16 +152,16 @@ Install Docker on the EC2 instance to enable Docker-in-Docker builds.
 
 Install and run SonarQube for static code analysis.
 
-![SonarQube Terminal Installation](sonarqube-install-terminal.png)
-![SonarQube UI](sonarqube-UI.png)
+![SonarQube Terminal Installation](screenshots-in-project/sonarqube-install-terminal.png)
+![SonarQube UI](screenshots-in-project/sonarqube-UI.png)
 
 Configure SonarQube credentials in Jenkins:
 
-![SonarQube Jenkins Credentials](sonarqube-jenkins-credentials.png)
+![SonarQube Jenkins Credentials](screenshots-in-project/sonarqube-jenkins-credentials.png)
 
 After a successful pipeline run, view the analysis report:
 
-![SonarQube Analysis Report](sonarqube-analysis-report-page.png)
+![SonarQube Analysis Report](screenshots-in-project/sonarqube-analysis-report-page.png)
 
 ---
 
@@ -178,7 +178,7 @@ COPY ${artifact} app.jar
 ENTRYPOINT ["java","-jar","app.jar"]
 ```
 
-![Application Docker Image Pushed to Docker Hub](application-docker-image-pushed-into-my-docker-hub.png)
+![Application Docker Image Pushed to Docker Hub](screenshots-in-project/application-docker-image-pushed-into-my-docker-hub.png)
 
 ---
 
@@ -186,7 +186,7 @@ ENTRYPOINT ["java","-jar","app.jar"]
 
 Install Minikube on your local machine to run the Kubernetes cluster.
 
-![Minikube Install on Local Machine](minikube-install-on-local-machine.png)
+![Minikube Install on Local Machine](screenshots-in-project/minikube-install-on-local-machine.png)
 
 **Kubernetes Manifests** (`event-management-app-manifests/`):
 
@@ -195,7 +195,7 @@ Install Minikube on your local machine to run the Kubernetes cluster.
 
 **PostgreSQL deployment and secret** for passing DB environment variables:
 
-![Created Postgres Deployment and Secret](created postgres-deployement-and-secret-for-passing-env-for-our-application.png)
+![Created Postgres Deployment and Secret](screenshots-in-project/created%20postgres-deployement-and-secret-for-passing-env-for-our-application.png)
 
 ---
 
@@ -205,28 +205,28 @@ ArgoCD watches the GitHub repository for changes to `event-management-app-manife
 
 **Install ArgoCD via OperatorHub:**
 
-![ArgoCD Install in Minikube using OperatorHub](argocd-install-in-minikube-using-operatorhub.io.png)
-![ArgoCD Install in Terminal](argocd-install-in-terminal.png)
+![ArgoCD Install in Minikube using OperatorHub](screenshots-in-project/argocd-install-in-minikube-using-operatorhub.io.png)
+![ArgoCD Install in Terminal](screenshots-in-project/argocd-install-in-terminal.png)
 
 **Access ArgoCD Web UI:**
 
-![ArgoCD Web UI Installation](argocd-web-ui-installation.png)
+![ArgoCD Web UI Installation](screenshots-in-project/argocd-web-ui-installation.png)
 
 **Get ArgoCD login password:**
 
-![Getting ArgoCD Password for Login](getting-argocd-password-for-login.png)
+![Getting ArgoCD Password for Login](screenshots-in-project/getting-argocd-password-for-login.png)
 
 **ArgoCD after login:**
 
-![ArgoCD Webpage After Login](argocd-webpage-after-login.png)
+![ArgoCD Webpage After Login](screenshots-in-project/argocd-webpage-after-login.png)
 
 **ArgoCD watching GitHub for changes:**
 
-![ArgoCD UI Watching GitHub](argocd-ui-for-watching-the-github-any-chnages-hapenned-or-not.png)
+![ArgoCD UI Watching GitHub](screenshots-in-project/argocd-ui-for-watching-the-github-any-chnages-hapenned-or-not.png)
 
 **Pipeline healthy and synced:**
 
-![ArgoCD Pipeline Healthy](now-argocd-pipeline-looks-good-and-healthy.png)
+![ArgoCD Pipeline Healthy](screenshots-in-project/now-argocd-pipeline-looks-good-and-healthy.png)
 
 ---
 
@@ -238,9 +238,9 @@ Expose the service from Minikube and verify the app is running:
 minikube service event-management-app-service
 ```
 
-![Service Exposed from Minikube](service-exposed-from-minikube-cluster-for-checking-our-app-is-working-or-not.png)
-![App Running from ArgoCD Deployment](now-this-app-is-running-from-deployment-of-argocd.png)
-![Localhost Functionality](localhost-functionality.png)
+![Service Exposed from Minikube](screenshots-in-project/service-exposed-from-minikube-cluster-for-checking-our-app-is-working-or-not.png)
+![App Running from ArgoCD Deployment](screenshots-in-project/now-this-app-is-running-from-deployment-of-argocd.png)
+![Localhost Functionality](screenshots-in-project/localhost-functionality.png)
 
 ---
 
