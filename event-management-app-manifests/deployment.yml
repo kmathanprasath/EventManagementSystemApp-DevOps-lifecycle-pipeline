@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-management-app
+  labels:
+    app: event-management-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: event-management-app
+  template:
+    metadata:
+      labels:
+        app: event-management-app
+    spec:
+      containers:
+      - name: event-management-app
+        image: mathanm5/event-management-app:replaceImageTag
+        ports:
+        - containerPort: 8083

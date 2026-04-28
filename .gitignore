@@ -1,0 +1,47 @@
+# Maven
+target/
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Node & NPM
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Frontend build
+**/frontend/build/
+**/frontend/node_modules/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Compiled / packaged
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.jar.original
+
+# Spring Boot
+HELP.md
+
+# JVM crash logs
+hs_err_pid*
+replay_pid*
+
+# Env files
+.env
+.env.local
+.env.*.local
