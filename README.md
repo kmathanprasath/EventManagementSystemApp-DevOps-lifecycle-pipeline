@@ -261,13 +261,17 @@ ArgoCD watches the GitHub repository for changes to `event-management-app-manife
 
 ![Getting ArgoCD Password for Login](screenshots-in-project/getting-argocd-password-for-login.png)
 
-**12.5  ArgoCD dashboard after login:**
+**12.5  Retrieve the ArgoCD admin login page:**
+
+![ArgoCD Webpage for Login](screenshots-in-project/argocd-login-page.png)
+
+**12.6  ArgoCD dashboard after login:**
 
 ![ArgoCD Webpage After Login](screenshots-in-project/argocd-webpage-after-login.png)
 
-**12.6  ArgoCD configured to watch the GitHub repo for manifest changes:**
+**12.7  ArgoCD Watching any changes in the GitHub and it will become a single source of truth, if I tried to change the image of the deployment it will identify automatically and resolve the drift change:**
 
-![ArgoCD UI Watching GitHub](screenshots-in-project/argocd-ui-for-watching-the-github-any-chnages-hapenned-or-not.png)
+![ArgoCD Watching any changes in the GitHub and it will become a single source of truth, if I tried to change the image of the deployment it will identify automatically and resolve the drift change](screenshots-in-project/argocd-ui-for-watching-the-github-any-chnages-hapenned-or-not.png)
 
 **12.7  ArgoCD pipeline synced and healthy:**
 
