@@ -269,13 +269,14 @@ ArgoCD watches the GitHub repository for changes to `event-management-app-manife
 
 ![ArgoCD Webpage After Login](screenshots-in-project/argocd-webpage-after-login.png)
 
-**12.7  ArgoCD Watching any changes in the GitHub and it will become a single source of truth, if I tried to change the image of the deployment it will identify automatically and resolve the drift change:**
-
-![ArgoCD Watching any changes in the GitHub and it will become a single source of truth, if I tried to change the image of the deployment it will identify automatically and resolve the drift change](screenshots-in-project/argocd-ui-for-watching-the-github-any-chnages-hapenned-or-not.png)
 
 **12.7  ArgoCD pipeline synced and healthy:**
 
 ![ArgoCD Pipeline Healthy](screenshots-in-project/now-argocd-pipeline-looks-good-and-healthy.png)
+
+**12.8  ArgoCD Watching any changes in the GitHub and it will become a single source of truth, if I tried to change the image of the deployment it will identify automatically and resolve the drift change:**
+
+![ArgoCD Watching any changes in the GitHub and it will become a single source of truth, if I tried to change the image of the deployment it will identify automatically and resolve the drift change](screenshots-in-project/argocd-ui-for-watching-the-github-any-chnages-hapenned-or-not.png)
 
 ---
 
