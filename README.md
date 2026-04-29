@@ -1,6 +1,6 @@
-# Event Management System — CI/CD Pipeline with Jenkins, SonarQube, Docker, Kubernetes & ArgoCD
+# Event Management System CI/CD Pipeline with Jenkins, SonarQube, Docker, Kubernetes & ArgoCD
 
-A full-stack Event Management application deployed using a complete DevOps pipeline. The project covers everything from source code to production — building with Maven, static analysis with SonarQube, containerization with Docker, GitOps-based deployment with ArgoCD, and orchestration on Minikube (Kubernetes).
+A full-stack Event Management application deployed using a complete DevOps pipeline. The project covers everything from source code to production building with Maven, static analysis with SonarQube, containerization with Docker, GitOps-based deployment with ArgoCD, and orchestration on Minikube (Kubernetes).
 
 ---
 
@@ -21,7 +21,7 @@ Jenkins Pipeline (CI)
   └── Update Kubernetes Manifest (deployment.yml)
       │
       ▼
-ArgoCD (CD — GitOps)
+ArgoCD (CD GitOps)
   └── Watches GitHub → Syncs to Minikube Cluster
       │
       ▼
@@ -41,12 +41,11 @@ Minikube Kubernetes Cluster
 - PostgreSQL
 
 **DevOps & Infrastructure**
-- Jenkins (CI) — custom Docker-based agent
-- SonarQube — static code analysis
-- Docker & Docker Hub — containerization
-- Minikube — local Kubernetes cluster
-- ArgoCD — GitOps continuous delivery
-- Semgrep (GitHub Actions) — SAST security scanning
+- Jenkins (CI) - custom Docker-based agent
+- SonarQube - static code analysis
+- Docker & Docker Hub - containerization
+- Minikube - local Kubernetes cluster
+- ArgoCD - GitOps continuous delivery
 
 ---
 
@@ -61,17 +60,16 @@ Minikube Kubernetes Cluster
 │   ├── Dockerfile
 │   ├── JenkinsFile
 │   └── pom.xml
-├── event-management-app-manifests/ # Kubernetes manifests
+├── event-management-app-manifests/ # Kubernetes manifests for continous deleivery through argocd
 │   ├── deployment.yml
 │   └── service.yml
-├── .github/workflows/
-│   └── semgrep.yml                 # GitHub Actions SAST scan
-└── *.png                           # Step-by-step setup screenshots
+├── screenshots-in-project             
+    └── *.png                            # Step-by-step setup screenshots
 ```
 
 ---
 
-## CI/CD Pipeline — Jenkins
+## CI/CD Pipeline Jenkins
 
 The `JenkinsFile` defines a multi-stage pipeline using a custom Docker agent (`mathanm5/maven-docker-agent:v1`).
 
@@ -133,7 +131,7 @@ Install Jenkins on the EC2 instance.
 
 ### 3. Custom Jenkins Docker Agent
 
-A custom Docker image is used as the Jenkins build agent — it includes Maven, Docker CLI, and other build tools.
+A custom Docker image is used as the Jenkins build agent it includes Maven, Docker CLI, and other build tools.
 
 ![Custom Docker Base Image for Jenkins Agent](screenshots-in-project/docker-custom-base-image-for-jenkins-agent.png)
 ![Created Custom Docker Image for Jenkins Agent](screenshots-in-project/created-custom-docker-image-for-jenkins-agent.png)
@@ -190,8 +188,8 @@ Install Minikube on your local machine to run the Kubernetes cluster.
 
 **Kubernetes Manifests** (`event-management-app-manifests/`):
 
-- `deployment.yml` — Deploys the app container (image tag auto-updated by Jenkins)
-- `service.yml` — Exposes the app via NodePort (port 80 → container 8083)
+- `deployment.yml`- Deploys the app container (image tag auto-updated by Jenkins)
+- `service.yml` - Exposes the app via NodePort (port 80 → container 8083)
 
 **PostgreSQL deployment and secret** for passing DB environment variables:
 
@@ -216,13 +214,14 @@ ArgoCD watches the GitHub repository for changes to `event-management-app-manife
 
 ![Getting ArgoCD Password for Login](screenshots-in-project/getting-argocd-password-for-login.png)
 
+**ArgoCD watching GitHub for changes:**
+
+![ArgoCD UI Watching GitHub](screenshots-in-project/argocd-ui-for-watching-the-github-any-chnages-hapenned-or-not.png)
+
 **ArgoCD after login:**
 
 ![ArgoCD Webpage After Login](screenshots-in-project/argocd-webpage-after-login.png)
 
-**ArgoCD watching GitHub for changes:**
-
-![ArgoCD UI Watching GitHub](screenshots-in-project/argocd-ui-for-watching-the-github-any-chnages-hapenned-or-not.png)
 
 **Pipeline healthy and synced:**
 
@@ -244,27 +243,11 @@ minikube service event-management-app-service
 
 ---
 
-## Security Scanning
-
-Semgrep SAST scanning runs automatically on every push to `main`/`master` and on pull requests via GitHub Actions.
-
-```yaml
-# .github/workflows/semgrep.yml
-on:
-  push:
-    branches: [main, master]
-  pull_request: {}
-  schedule:
-    - cron: '1 7 * * *'
-```
-
----
-
-## Application — Quick Reference
+## Application Quick Reference
 
 **Backend:** Spring Boot 3.2.5, Java 21, PostgreSQL (port `8083`)  
 **Frontend:** React 18, bundled into the Spring Boot JAR via `frontend-maven-plugin`  
-**Auth:** JWT (BCrypt, stateless sessions, 10-hour token expiry)
+**Auth:** JWT (BCrypt, stateless sessions, 1-hour token expiry)
 
 ### Key API Endpoints
 
